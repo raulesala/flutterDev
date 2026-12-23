@@ -35,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Expense Tracker"),
+        title: Text("Expense Manager"),
         backgroundColor: Colors.deepPurple[800],
         foregroundColor: Colors.white,
         bottom: TabBar(
