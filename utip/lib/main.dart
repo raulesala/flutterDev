@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:utip/widgets/bill_amount_field.dart';
 import 'package:utip/widgets/person_counter.dart';
 import 'package:utip/widgets/tip_slider.dart';
 
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'UTip App',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF673AB7)),
       ),
       home: const Utip(),
     );
@@ -84,28 +85,27 @@ class _UtipState extends State<Utip> {
           ),
           // Form
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(8),
             child: Container(
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: theme.colorScheme.primary),
+                color: const Color(0xFFFFFFFF),
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: Colors.black54),
               ),
               child: Column(
                 children: [
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Amount',
-                      hintStyle: style?.copyWith(color: Colors.black54),
-                      prefixIcon: const Icon(Icons.attach_money, color: Colors.black54),
-                      labelText: 'Bill Amount',
+                  Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: BillAmountField(style: style,
+                      billAmount: "100", 
+                      onChanged: (String value) {
+                        // Handle bill amount change
+                        print("Amount is: $value");
+                      },
                     ),
-                    keyboardType: TextInputType.number,
-                    keyboardAppearance: Brightness.dark,
-                    onChanged: (String value) {
-                      print(value); // Handle bill amount change
-                    },
                   ),
+              
                   PersonCounter(style: style, theme: theme, personCount: _personCount, onIncrement: increment, onDecrement: decrement),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
