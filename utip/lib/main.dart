@@ -34,6 +34,17 @@ class _UtipState extends State<Utip> {
   int _personCount = 1;
 
   double _tipPercentage = 0.0;
+  double _billTotal = 0.0;
+
+  double totalPerPerson() {
+    double totalTip = _billTotal * _tipPercentage;
+    double totalAmount = _billTotal + totalTip;
+    return totalAmount / _personCount;
+  }
+
+  double totalTip() {
+    return _billTotal * _tipPercentage;
+  } 
 
   // Methods
   void increment() {
@@ -53,6 +64,9 @@ class _UtipState extends State<Utip> {
   @override
   Widget build(BuildContext context) {
     var theme = Theme.of(context);
+    double total = totalPerPerson();
+    double totalT = totalTip();
+
     // Add Style
     final style = theme.textTheme.titleMedium?.copyWith(
       color: theme.colorScheme.onPrimary,
@@ -76,7 +90,7 @@ class _UtipState extends State<Utip> {
               child: Column(
                 children: [
                   Text('Total per Person', style: style?.copyWith(color: Colors.black54)),
-                  Text('\$33.89', style: style?.copyWith(color: Colors.black54, 
+                  Text(total.toStringAsFixed(2),style: style?.copyWith(color: Colors.black54, 
                     fontSize: theme.textTheme.displaySmall!.fontSize,
                     ),
                   ),
@@ -98,10 +112,11 @@ class _UtipState extends State<Utip> {
                   Padding(
                     padding: const EdgeInsets.all(10),
                     child: BillAmountField(style: style,
-                      billAmount: "100", 
-                      onChanged: (String value) {
-                        // Handle bill amount change
-                        print("Amount is: $value");
+                      billAmount: _billTotal.toString(),
+                      onChanged: (value) {
+                        setState(() {
+                          _billTotal = double.tryParse(value) ?? 0.0;
+                        });
                       },
                     ),
                   ),
@@ -111,7 +126,7 @@ class _UtipState extends State<Utip> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('Tip', style: style?.copyWith(color: Colors.black54)),
-                      Text('\$5.00', style: style?.copyWith(color: Colors.black54)),
+                      Text(totalT.toStringAsFixed(2), style: style?.copyWith(color: Colors.black54)),
                     ],
                   ),
                   Text('${(_tipPercentage * 100).round()}%', style: style?.copyWith(color: Colors.black54)),
