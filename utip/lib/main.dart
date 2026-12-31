@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:utip/widgets/bill_amount_field.dart';
 import 'package:utip/widgets/person_counter.dart';
+import 'package:utip/widgets/tip_row.dart';
 import 'package:utip/widgets/tip_slider.dart';
+import 'package:utip/widgets/total_per_person.dart';
 
 void main() {
   runApp(const MyApp());
@@ -78,25 +80,7 @@ class _UtipState extends State<Utip> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: theme.colorScheme.primary),
-              ),
-              child: Column(
-                children: [
-                  Text('Total per Person', style: style?.copyWith(color: Colors.black54)),
-                  Text(total.toStringAsFixed(2),style: style?.copyWith(color: Colors.black54, 
-                    fontSize: theme.textTheme.displaySmall!.fontSize,
-                    ),
-                  ),
-                ],
-              )),
-          ),
+          TotalPerPerson(theme: theme, style: style, total: total),
           // Form
           Padding(
             padding: const EdgeInsets.all(8),
@@ -122,13 +106,7 @@ class _UtipState extends State<Utip> {
                   ),
               
                   PersonCounter(style: style, theme: theme, personCount: _personCount, onIncrement: increment, onDecrement: decrement),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Tip', style: style?.copyWith(color: Colors.black54)),
-                      Text(totalT.toStringAsFixed(2), style: style?.copyWith(color: Colors.black54)),
-                    ],
-                  ),
+                  TipRow(style: style, totalT: totalT),
                   Text('${(_tipPercentage * 100).round()}%', style: style?.copyWith(color: Colors.black54)),
 
                   const SizedBox(height: 20),
